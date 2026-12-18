@@ -395,3 +395,13 @@ body {
   font-size: 0.85rem;
   font-variant-numeric: tabular-nums;
 }
+
+.app__playback {
+  margin-bottom: clamp(1rem, 2.5vw, 1.5rem);
+}
+
+.map-legend__key--santa {
+  border: 2px solid var(--berry-400);
+  border-radius: 50%;
+  box-shadow: 0 0 8px rgb(255 107 107 / 0.6);
+}

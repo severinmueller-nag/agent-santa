@@ -55,7 +55,7 @@ test('shows no Santa marker without a position', () => {
   expect(santaMarkers()).toHaveLength(0)
 })
 
-test('with ?route=offline the sample sits on the Start stop, which stays drawn under the ring', async () => {
+test('with ?route=offline Santa sits on the Start stop, which stays drawn under the ring', async () => {
   window.history.replaceState(null, '', '/?route=offline')
   vi.stubGlobal('fetch', vi.fn())
   const { App } = await import('../App')
