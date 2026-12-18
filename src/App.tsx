@@ -1,8 +1,12 @@
+import { useMemo } from 'react'
+import { RouteList } from './route/RouteList'
 import { RouteStatus, useRoute } from './route/RouteStatus'
+import { labelStops } from './route/stopLabels'
 import { WorldMap } from './WorldMap'
 
 export function App() {
   const route = useRoute()
+  const stops = useMemo(() => (route.status === 'ready' ? labelStops(route.route.stops) : []), [route])
 
   return (
     <main className="app">
@@ -13,11 +17,25 @@ export function App() {
       </header>
       <RouteStatus state={route} />
       <figure className="map-card">
-        <WorldMap />
-        <figcaption className="map-card__caption">
-          Map data: Natural Earth via world-atlas, bundled with the app.
+        <WorldMap stops={stops} />
+        <figcaption className={`map-card__caption${stops.length > 0 ? ' map-card__caption--with-legend' : ''}`}>
+          {stops.length > 0 && (
+            <span className="map-legend" aria-hidden="true">
+              <span className="map-legend__item">
+                <span className="map-legend__key map-legend__key--start">S</span> Start
+              </span>
+              <span className="map-legend__item">
+                <span className="map-legend__key map-legend__key--stop">1</span> Stops in order
+              </span>
+              <span className="map-legend__item">
+                <span className="map-legend__key map-legend__key--end">E</span> End
+              </span>
+            </span>
+          )}
+          <span className="map-card__credit">Map data: Natural Earth via world-atlas, bundled with the app.</span>
         </figcaption>
       </figure>
+      {stops.length > 0 && <RouteList stops={stops} />}
     </main>
   )
 }
