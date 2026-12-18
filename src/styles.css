@@ -155,3 +155,87 @@ body {
     text-align: center;
   }
 }
+
+.route-status {
+  --route-status-accent: var(--frost-300);
+
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto clamp(1rem, 2.5vw, 1.5rem);
+  padding: 0.55rem 1.05rem;
+  border: 1px solid rgb(201 216 242 / 0.16);
+  border-radius: 999px;
+  background: rgb(12 22 48 / 0.72);
+  box-shadow: 0 10px 30px -18px rgb(0 0 0 / 0.8);
+  color: var(--frost-300);
+  font-size: 0.9rem;
+  line-height: 1.4;
+  backdrop-filter: blur(6px);
+}
+
+.route-status--loading {
+  --route-status-accent: var(--gold-300);
+}
+
+.route-status--google {
+  --route-status-accent: #7ee0b5;
+}
+
+.route-status--offline {
+  --route-status-accent: var(--berry-400);
+  border-color: rgb(255 107 107 / 0.3);
+}
+
+.route-status__dot {
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--route-status-accent);
+  box-shadow: 0 0 10px var(--route-status-accent);
+}
+
+.route-status--loading .route-status__dot {
+  animation: route-status-pulse 1.2s ease-in-out infinite;
+}
+
+.route-status__link {
+  color: var(--frost-100);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: rgb(201 216 242 / 0.45);
+  text-underline-offset: 0.2em;
+}
+
+.route-status__link:hover {
+  text-decoration-color: currentColor;
+}
+
+.route-status__link:focus-visible {
+  outline: 2px solid var(--gold-300);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@keyframes route-status-pulse {
+  50% {
+    opacity: 0.35;
+    transform: scale(0.75);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .route-status--loading .route-status__dot {
+    animation: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .route-status {
+    border-radius: 14px;
+    font-size: 0.85rem;
+  }
+}
