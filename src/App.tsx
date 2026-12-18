@@ -1,8 +1,12 @@
 import { useMemo } from 'react'
+import { OFFLINE_ROUTE } from './route/offlineRoute'
 import { RouteList } from './route/RouteList'
 import { RouteStatus, useRoute } from './route/RouteStatus'
 import { labelStops } from './route/stopLabels'
 import { WorldMap } from './WorldMap'
+
+// Card 003 sample position until playback is integrated: the first offline fixture stop.
+const SANTA_SAMPLE_POSITION = OFFLINE_ROUTE[0]
 
 export function App() {
   const route = useRoute()
@@ -17,7 +21,7 @@ export function App() {
       </header>
       <RouteStatus state={route} />
       <figure className="map-card">
-        <WorldMap stops={stops} />
+        <WorldMap stops={stops} santa={SANTA_SAMPLE_POSITION} />
         <figcaption className={`map-card__caption${stops.length > 0 ? ' map-card__caption--with-legend' : ''}`}>
           {stops.length > 0 && (
             <span className="map-legend" aria-hidden="true">
