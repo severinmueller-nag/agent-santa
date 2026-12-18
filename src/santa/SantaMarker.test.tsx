@@ -27,6 +27,19 @@ test('shows exactly one Santa marker at the projected position, labelled with th
   expect({ left: marker.style.left, top: marker.style.top }).toEqual(expectedPosition(sample))
 })
 
+test('draws Santa riding a sled pulled by reindeer as a decorative, local illustration', () => {
+  render(<WorldMap santa={sample} />)
+
+  const marker = screen.getByRole('img', { name: 'Santa at Snowdrift Workshop' })
+  const sled = marker.querySelector('svg.santa-marker__sled')!
+  expect(sled.getAttribute('aria-hidden')).toBe('true')
+  expect(sled.querySelector('.santa-sled__sleigh .santa-sled__body')).not.toBeNull()
+  expect(sled.querySelector('.santa-sled__santa .santa-sled__hat')).not.toBeNull()
+  expect(sled.querySelectorAll('.santa-sled__reindeer')).toHaveLength(2)
+  expect(sled.querySelectorAll('.santa-sled__nose--lead')).toHaveLength(1)
+  expect(sled.querySelector('image, use[href], foreignObject')).toBeNull()
+})
+
 test('moves to a new position and updates its label and name without a second marker', () => {
   const { rerender } = render(<WorldMap santa={sample} />)
 

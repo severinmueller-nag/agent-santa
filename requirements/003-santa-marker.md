@@ -4,7 +4,7 @@
 
 ## User need
 
-As a visitor, I want to see Santa on the map with the name of his current stop, so I know where he is at a glance.
+As a visitor, I want to see Santa on the map as a little sled with Santa riding it and reindeer pulling it, with the name of his current stop, so I know where he is at a glance.
 
 ## Starting state
 
@@ -15,9 +15,9 @@ As a visitor, I want to see Santa on the map with the name of his current stop, 
 
 ## Acceptance criteria
 
-1. With the sample position, the map shows exactly one Santa marker at the position's latitude and longitude using the same projection as the route markers. It shows the stop name as visible text and has accessible name **Santa at <stop name>**.
+1. With the sample position, the map shows exactly one Santa marker at the position's latitude and longitude using the same projection as the route markers. The marker is drawn as a small illustrated sled with Santa riding in it, pulled by reindeer, with no external image or font requests. It shows the stop name as visible text and has accessible name **Santa at <stop name>**; the illustration itself is decorative and hidden from assistive technology.
 2. When supplied a different position, the marker moves and updates its visible label and accessible name without leaving a second Santa marker. Use React Testing Library to check both positions, their projected locations, and the names with no external requests.
-3. The existing source line, list and route markers still behave as in 001c. At a coincident route stop, the Santa marker leaves that stop's symbol visibly uncovered (for example, an outline ring around it). Check overlap with `?route=offline`, where the sample is on the displayed route, and identify both symbols in the browser or a screenshot.
+3. The existing source line, list and route markers still behave as in 001c. At a coincident route stop, the Santa marker leaves that stop's symbol visibly uncovered (for example, an outline ring around it, with the sled drawn beside the stop rather than on top of it). Check overlap with `?route=offline`, where the sample is on the displayed route, and identify both symbols in the browser or a screenshot.
 
 ## Check
 

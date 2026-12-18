@@ -1,4 +1,5 @@
 import type { RouteStop } from '../route/routeSource'
+import { SantaSled } from './SantaSled'
 import './santa.css'
 
 export type MapProjection = {
@@ -10,7 +11,7 @@ export type MapProjection = {
 
 /**
  * Santa's current position, drawn as an HTML overlay on the map so it can carry its own accessible name.
- * The ring has a transparent centre, so a route stop symbol at the same place stays visible.
+ * The ring has a transparent centre and the sled is drawn beside it, so a route stop symbol stays visible.
  */
 export function SantaMarker({ position, map }: { position: RouteStop; map: MapProjection }) {
   const point = map.project(position.lon, position.lat)
@@ -30,11 +31,13 @@ export function SantaMarker({ position, map }: { position: RouteStop; map: MapPr
       style={{ left: `${left}%`, top: `${top}%` }}
     >
       <span className="santa-marker__ring" />
-      <span className="santa-marker__label">
-        <span className="santa-marker__icon" aria-hidden="true">
-          🎅
+      <span className="santa-marker__badge">
+        <span className="santa-marker__sky">
+          <SantaSled className="santa-marker__sled" />
         </span>
-        <span className="santa-marker__name">{position.name}</span>
+        <span className="santa-marker__label">
+          <span className="santa-marker__name">{position.name}</span>
+        </span>
       </span>
     </div>
   )
