@@ -12,6 +12,12 @@ A team workshop for learning the GitHub Copilot app. Your team builds a small we
 
 Agents may commit and open pull requests; a team member does the final review and merge.
 
+## Run the app locally
+
+With Node.js 22.12 or newer on a supported LTS line, run `npm ci` to install dependencies, then run `npm run dev` and open <http://127.0.0.1:5173/>.
+
+Run `npm test` for the tests and `npm run build` to type-check and create the production build.
+
 ## What's here
 
 | Folder | For | Contents |
